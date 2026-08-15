@@ -11,13 +11,13 @@
           <div class="d-flex justify-content-between align-items-center mb-4">
 
             <h2 class="fw-bold mb-0">
-              Add New Book
+              Add New Product
             </h2>
 
             <button
               type="button"
               class="btn btn-outline-secondary btn-sm"
-              routerLink="/books">
+              routerLink="/products">
               ← Back
             </button>
 
@@ -34,34 +34,34 @@
 
 
           <form
-            [formGroup]="bookForm"
+            [formGroup]="productForm"
             (ngSubmit)="onSubmit()">
 
 
-            <!-- Title -->
+            
 
             <div class="mb-3">
 
               <label
-                for="title"
+                for="name"
                 class="form-label">
-                Title
+                Product Name
               </label>
 
               <input
-                id="title"
+                id="name"
                 type="text"
                 class="form-control"
-                formControlName="title"
-                placeholder="Enter book title">
+                formControlName="name"
+                placeholder="Enter product name">
 
               @if (
-                bookForm.get('title')?.invalid &&
-                bookForm.get('title')?.touched
+                productForm.get('name')?.invalid &&
+                productForm.get('name')?.touched
               ) {
 
                 <div class="text-danger small mt-1">
-                  Title is required.
+                  Product name is required.
                 </div>
 
               }
@@ -69,30 +69,31 @@
             </div>
 
 
-            <!-- Author -->
+            
 
             <div class="mb-3">
 
               <label
-                for="author"
+                for="description"
                 class="form-label">
-                Author
+                Description
               </label>
 
-              <input
-                id="author"
-                type="text"
+              <textarea
+                id="description"
                 class="form-control"
-                formControlName="author"
-                placeholder="Enter author name">
+                formControlName="description"
+                rows="4"
+                placeholder="Enter product description">
+              </textarea>
 
               @if (
-                bookForm.get('author')?.invalid &&
-                bookForm.get('author')?.touched
+                productForm.get('description')?.invalid &&
+                productForm.get('description')?.touched
               ) {
 
                 <div class="text-danger small mt-1">
-                  Author is required.
+                  Description is required.
                 </div>
 
               }
@@ -100,38 +101,7 @@
             </div>
 
 
-            <!-- Genre -->
-
-            <div class="mb-3">
-
-              <label
-                for="genre"
-                class="form-label">
-                Genre
-              </label>
-
-              <input
-                id="genre"
-                type="text"
-                class="form-control"
-                formControlName="genre"
-                placeholder="Enter genre">
-
-              @if (
-                bookForm.get('genre')?.invalid &&
-                bookForm.get('genre')?.touched
-              ) {
-
-                <div class="text-danger small mt-1">
-                  Genre is required.
-                </div>
-
-              }
-
-            </div>
-
-
-            <!-- Price -->
+            
 
             <div class="mb-4">
 
@@ -150,8 +120,8 @@
                 placeholder="Enter price">
 
               @if (
-                bookForm.get('price')?.invalid &&
-                bookForm.get('price')?.touched
+                productForm.get('price')?.invalid &&
+                productForm.get('price')?.touched
               ) {
 
                 <div class="text-danger small mt-1">
@@ -168,13 +138,13 @@
               <button
                 type="submit"
                 class="btn btn-primary flex-grow-1">
-                Add Book
+                Add Product
               </button>
 
               <button
                 type="button"
                 class="btn btn-outline-secondary"
-                routerLink="/books">
+                routerLink="/products">
                 Cancel
               </button>
 

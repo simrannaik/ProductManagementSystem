@@ -1,31 +1,36 @@
 import { Routes } from '@angular/router';
-import { BookList } from './components/book-list/book-list';
-import { AddBook } from './components/add-book/add-book';
-import { ViewBook } from './components/view-book/view-book';
-import { EditBook } from './components/edit-book/edit-book';
+
+import { ProductList } from './components/product-list/product-list';
+import { AddProduct } from './components/add-product/add-product';
+import { ViewProduct } from './components/view-product/view-product';
+import { EditProduct } from './components/edit-product/edit-product';
 
 export const routes: Routes = [
-    {
+
+  {
     path: '',
-    redirectTo: 'books',
+    redirectTo: 'products',
     pathMatch: 'full'
   },
 
   {
-    path: 'books',
-    component: BookList
+    path: 'products',
+    component: ProductList
   },
 
   {
-    path: 'books/add',
-    component: AddBook
+    path: 'products/add',
+    component: AddProduct
   },
+
   {
-    path: 'books/view/:id',
-    component: ViewBook
+    path: 'products/view/:id',
+    component: ViewProduct
   },
+
   {
-    path: 'books/edit/:id',
-    component: EditBook
+    path: 'products/edit/:id',
+    component: EditProduct
   }
+
 ];
